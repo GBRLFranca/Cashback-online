@@ -1,0 +1,94 @@
+.container_tabela {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+.h3 {
+    font-size: 28px;
+    color: #212529;
+}
+
+.tabela {
+    width: 100%;
+    border-top: 1px solid gray;
+    padding: 10px 0;
+    font-size: 20px;
+    border-collapse: collapse;
+}
+
+.linha {
+    border-bottom: 1px solid gray;
+}
+
+.linha td,
+.linha th {
+    padding: 10px;
+    text-align: center;
+    color: #35373a;
+}
+
+@media (max-width: 490px) {
+
+    /* Transforma a tabela inteira e suas partes em blocos */
+    .tabela,
+    .tabela tbody,
+    .linha,
+    .linha td {
+        display: block;
+        width: 100%;
+    }
+
+    .tabela thead {
+        display: none;
+    }
+
+    /* Transforma cada linha do histórico em um card */
+    .linha {
+        margin-bottom: 20px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        background-color: #fff;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    }
+
+    .linha td {
+        text-align: right;
+        padding: 12px 15px;
+        position: relative;
+        border-bottom: 1px solid #eee;
+    }
+
+    .linha td:last-child {
+        border-bottom: none;
+    }
+
+    /* coloca cada categoria no lado esquerdo */
+    .linha td::before {
+        position: absolute;
+        left: 15px;
+        font-weight: bold;
+        color: #34495e;
+    }
+
+    /*coloca o nome de cada categoria novamente*/
+    .linha td:nth-child(1)::before {
+        content: "Data/Hora:";
+    }
+
+    .linha td:nth-child(2)::before {
+        content: "Valor da Compra:";
+    }
+
+    .linha td:nth-child(3)::before {
+        content: "Cliente:";
+    }
+
+    .linha td:nth-child(4)::before {
+        content: "Cashback:";
+        color: #27ae60;
+    }
+}

@@ -1,0 +1,10 @@
+.carregamento {
+    width: 100vw;
+    height: 100vh;
+    position: fixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999 !important;
+    background-color: rgba(30, 30, 30, 0.7);
+}
